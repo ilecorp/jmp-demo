@@ -1,0 +1,110 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Print Item
+# @prompt oid
+# @name createItem
+GET {{app_url}}/objects/{{oid}}
+Authorization: Bearer {{authToken}}
+Accept-Language: ru
+
+
+### Create Item
+# @name createItem
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.grk.matrix.schema.type.ATPAssemblyItemDC",
+  "policy": "ru.grk.matrix.schema.policy.ALCAssemblyItemDC",
+  "code": "KVN01-30-25",
+  "title": "Конвейер",
+  "id": "11d5b163-3e19-4e29-9565-b5be0e0cca8a"
+}
+
+
+### Create Part 1
+# @name createPart1
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.grk.matrix.schema.type.ATPAssemblyPartDC",
+  "policy": "ru.grk.matrix.schema.policy.ALCAssemblyPartDC",
+  "code": "DVG400",
+  "title": "Двигатель",
+  "id": "41d5b163-3e19-4e29-9565-b5be0e0cca8a"
+}
+
+
+### Create Part 2
+# @name createPart2
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.grk.matrix.schema.type.ATPAssemblyPartDC",
+  "policy": "ru.grk.matrix.schema.policy.ALCAssemblyPartDC",
+  "code": "LR50000",
+  "title": "Лента",
+  "id": "51d5b163-3e19-4e29-9565-b5be0e0cca8a"
+}
+
+
+###3593adc0-9c0e-480e-8236-1a60f49737c4
+
+
+### Create Connection1
+# @name createConnection1
+POST {{app_url}}/connections
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "relationship": "ru.grk.matrix.schema.relationship.ARSAssemblyPart",
+  "fromId": "11d5b163-3e19-4e29-9565-b5be0e0cca8a",
+  "toId": "41d5b163-3e19-4e29-9565-b5be0e0cca8a",
+  "attributeValues": {}
+}
+
+
+###da38ebaf-b410-4c55-b450-debe8b42a758
+
+
+### Create Connection2
+# @name createConnection2
+POST {{app_url}}/connections
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "relationship": "ru.grk.matrix.schema.relationship.ARSAssemblyPart",
+  "fromId": "11d5b163-3e19-4e29-9565-b5be0e0cca8a",
+  "toId": "51d5b163-3e19-4e29-9565-b5be0e0cca8a",
+  "attributeValues": {}
+}
+
+
+### Print Item
+# @prompt oid
+# @name delete
+DELETE {{app_url}}/objects/{{oid}}/force
+Authorization: Bearer {{authToken}}
+Accept-Language: ru

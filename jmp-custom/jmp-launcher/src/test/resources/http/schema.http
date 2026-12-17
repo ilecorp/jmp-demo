@@ -1,0 +1,52 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Get Schema Types
+# @name getSchemaTypes
+GET {{app_url}}/schema/types
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Roles
+# @name getSchemaRoles
+GET {{app_url}}/schema/roles
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Attributes
+# @name getSchemaAttributes
+GET {{app_url}}/schema/attributes
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Commands
+# @name getSchemaCommands
+GET {{app_url}}/schema/commands
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Menus
+# @name getSchemaMenus
+GET {{app_url}}/schema/menu
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Forms
+# @name getSchemaForms
+GET {{app_url}}/schema/forms
+Authorization: Bearer {{authToken}}
+
+
+### Get Schema Relationships
+# @name getSchemaRelationships
+GET {{app_url}}/schema/relationships
+Authorization: Bearer {{authToken}}

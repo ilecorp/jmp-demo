@@ -1,0 +1,13 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+# Copy access_token to /.vscode/settings.json rest-client.environmentVariables.$shared.auth_token
+
+
+###
+@authToken = {{getToken.response.body.access_token}}

@@ -1,0 +1,32 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Temp File Pre Checkin
+# @name tempFilePreCheckin
+GET {{app_url}}/context/tempFile/preCheckin?fileName=testfile.txt
+Authorization: Bearer {{authToken}}
+
+@uploadUrl = {{tempFilePreCheckin.response.body.url}}
+@uploadFid = {{tempFilePreCheckin.response.body.fid}}
+
+
+### Upload
+PUT {{uploadUrl}}
+Content-Type: application/octet-stream
+
+< ./_testfile.txt
+
+
+### Temp File Pre Checkout
+# @name tempFilePreCheckout
+GET {{app_url}}/context/tempFile/preCheckout/{{uploadFid}}
+Authorization: Bearer {{authToken}}

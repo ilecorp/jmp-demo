@@ -1,0 +1,82 @@
+services:
+  jmpdb:
+    image: postgres:14.9
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${JMP_DS_DB}
+      PGUSER: ${JMP_DS_USER}
+      POSTGRES_USER: ${JMP_DS_USER}
+      POSTGRES_PASSWORD: ${JMP_DS_PASSWORD}
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${JMP_DS_USER}", "-d", "${JMP_DS_DB}" ]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+    ports:
+      - "127.0.0.1:4011:5432"
+    volumes:
+      - app-data:/var/lib/postgresql/data
+
+  keycloakdb:
+    image: postgres:14.9
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${KEYCLOAK_DB}
+      PGUSER: ${KEYCLOAK_USER}
+      POSTGRES_USER: ${KEYCLOAK_USER}
+      POSTGRES_PASSWORD: ${KEYCLOAK_PASSWORD}
+    healthcheck:
+      test: [ "CMD", "pg_isready", "-U", "${KEYCLOAK_USER}", "-d", "${KEYCLOAK_DB}" ]
+      interval: 30s
+      timeout: 60s
+      retries: 5
+    volumes:
+      - keycloak-data:/var/lib/postgresql/data
+
+  keycloakapp:
+    image: keycloak/keycloak:20.0.1
+    entrypoint: /opt/keycloak/bin/kc.sh start
+    restart: unless-stopped
+    environment:
+      KEYCLOAK_ADMIN: ${JMP_KEYCLOAK_MASTER_USER}
+      KEYCLOAK_ADMIN_PASSWORD: ${JMP_KEYCLOAK_MASTER_PASSWORD}
+      KC_HOSTNAME_STRICT: false
+      KC_HOSTNAME_STRICT_HTTPS: false
+      KC_HTTP_ENABLED: true
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://keycloakdb:5432/${KEYCLOAK_DB}
+      KC_DB_USERNAME: ${KEYCLOAK_USER}
+      KC_DB_PASSWORD: ${KEYCLOAK_PASSWORD}
+      
+      #KC_HOSTNAME: auth.keycloak
+      #KC_HOSTNAME_BACKCHANNEL_DYNAMIC: true
+    ports:
+      - "127.0.0.1:4021:8080"
+    depends_on:
+      keycloakdb:
+        condition: service_healthy
+
+  minioapp:
+    image: pgsty/minio:RELEASE.2026-08-04T00-00-00Z
+    command: server /data --console-address ":9001"
+    ports:
+      - "127.0.0.1:4035:9000"
+      - "127.0.0.1:4036:9001"
+    restart: unless-stopped
+    environment:
+      MINIO_ROOT_USER: ${JMP_S3_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${JMP_S3_ROOT_PASSWORD}
+      MINIO_SERVER_URL: ${JMP_S3_URL}
+      MINIO_API_HASH_TYPE: sha256
+    healthcheck:
+      test: mc ready local || exit 1
+      interval: 60s
+      timeout: 5s
+      retries: 3
+    volumes:
+      - minio-data:/data
+
+volumes:
+  app-data:
+  keycloak-data:
+  minio-data:

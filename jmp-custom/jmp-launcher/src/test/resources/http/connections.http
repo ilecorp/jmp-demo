@@ -1,0 +1,110 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Create From Object
+# @name createFromObject
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.ATCompany",
+  "policy": "ru.matrix.schema.examples.policy.APCompany"
+}
+
+@oidFromNew = {{createFromObject.response.body.oid}}
+
+
+### Create To Object
+# @name createToObject
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.ATPerson",
+  "policy": "ru.matrix.schema.examples.policy.APPerson"
+}
+
+@oidToNew = {{createToObject.response.body.oid}}
+
+
+### Create Connection
+# @name createConnection
+POST {{app_url}}/connections
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "relationship": "ru.matrix.schema.examples.relationship.ARMember",
+  "fromId": "{{oidFromNew}}",
+  "toId": "{{oidToNew}}",
+  "attributeValues": {}
+}
+
+@cidNew = {{createConnection.response.body.cid}}
+
+
+### Print Connection
+# @name printConnection
+GET {{app_url}}/connections/{{cidNew}}
+Authorization: Bearer {{authToken}}
+
+
+### Print Connection
+# @prompt oid
+# @name printConnection
+GET {{app_url}}/connections/{{oid}}
+Authorization: Bearer {{authToken}}
+
+
+### Modify Connection
+# @name modifyConnection
+POST {{app_url}}/connections/{{cidNew}}
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "relationship1": "ru.matrix.schema.examples.relationship.ProjectCompany",
+  "fromId": "c46fc4de-5743-4f77-b086-425866b1926f",
+  "attributeValues": {}
+}
+
+
+### Delete Connection
+# @name deleteConnection
+DELETE {{app_url}}/connections/{{cidNew}}
+Authorization: Bearer {{authToken}}
+
+
+### Delete Connection Force
+# @prompt oid
+# @name deleteConnectionForce
+DELETE {{app_url}}/connections/{{oid}}/force
+Authorization: Bearer {{authToken}}
+
+
+### Query Connections
+# @name queryConnections
+POST {{app_url}}/connections/query?pageSize=500&limit=1000&captured=
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "relationships": [
+    "ru.matrix.schema.examples.relationship.Member"
+  ],
+  "select": "ru.matrix.schema.examples.select.JSLMember"
+}

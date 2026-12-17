@@ -1,0 +1,10 @@
+@layer el-plus, jmp-core, app;
+
+@import "element-plus/dist/index.css" layer(el-plus);
+@import "@ilecorp/jmp-vue-core/jmp-vue-core.css" layer(jmp-core);
+
+@layer app {
+  html:root {
+      --jmatrix-width-right-div: 400px;
+  }
+}

@@ -1,0 +1,91 @@
+# https://docs.spring.io/spring-boot/docs/1.3.0.RC1/reference/html/common-application-properties.html
+server:
+  port: 4002
+  servlet:
+    context-path: /jmp-api
+  error:
+    include-message: always
+    include-stacktrace: never
+
+spring:
+  flyway:
+    enabled: false
+  messages:
+    basename: classpath:messages_core,classpath:messages_commons,classpath:messages_tdedemo,classpath:messages_supplydemo,classpath:messages_zifdemo,classpath:messages_support,classpath:messages_task,classpath:messages
+  task:
+    # Настройки для основного @Async
+    execution:
+      thread-name-prefix: AsyncThread-
+      pool:
+        core-size: 2
+        max-size: 10
+        queue-capacity: 100
+    # Настройки для @Scheduled
+    scheduling:
+      thread-name-prefix: SchedulerThread-
+      pool:
+        size: 2
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${JMP_KEYCLOAK_JWT_SERVER}
+  mail:
+    host: localhost
+    port: 3025
+    username: test
+    password: test
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# Настройки для кастомного JMailExecutor
+app:
+  mail-executor:
+    core-pool-size: 2
+    max-pool-size: 5
+    queue-capacity: 1000
+    thread-name-prefix: JMailExecutor-
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:
+          - health
+          - info
+          - loggers
+  info:
+    git:
+      mode: SIMPLE
+
+logging:
+  level:
+    org:
+      springframework:
+        jdbc:
+          core: ERROR
+        security: ERROR
+    ru:
+      matrix:
+        core:
+          admin:
+            JField: WARN
+            JRowValues: ERROR
+
+jmp:
+  s3:
+    #запускает создание бакета и настроек
+    #если cloud платформа предоставляют готовую конфигурацию -> ставьте false
+    need-init-bucket: true
+  keycloak:
+    #запускает создание реалма и настроек
+    #если cloud платформа предоставляют готовую конфигурацию -> ставьте false
+    need-init-realm: true
+  mail:
+    from: your-email@gmail.com
+  common:
+    temp-query-ttl: PT4H

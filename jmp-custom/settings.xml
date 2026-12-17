@@ -1,0 +1,9 @@
+<settings>
+  <servers>
+    <server>
+      <id>github.com</id>
+      <username>jmp-for-public</username>
+      <password>${env.PKG_GITHUB_COM}</password>
+    </server>
+  </servers>
+</settings>

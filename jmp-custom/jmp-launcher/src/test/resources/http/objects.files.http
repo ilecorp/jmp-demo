@@ -1,0 +1,77 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Create Object
+# @name createObject
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "type": "ru.matrix.schema.examples.type.ATPerson",
+  "policy": "ru.matrix.schema.examples.policy.APPerson",
+  "code1": "aaa",
+  "fullCode": "qqq",
+  "title": "www",
+  "fullTitle": "eee",
+  "description": "rrr",
+  "attributeValues": {
+    "ru.matrix.schema.examples.attribute.Birthday": {
+      "value": "2025-08-13T13:04:03.205027Z"
+    }
+  }
+}
+
+@oidNew = {{createObject.response.body.oid}}
+
+
+### Pre Checkin
+# @name preCheckin
+GET {{app_url}}/objects/{{oidNew}}/preCheckin?fileType=ru.matrix.schema.filetype.JGeneric&filename=testfile.txt
+Authorization: Bearer {{authToken}}
+
+
+@preCheckinUrl = {{preCheckin.response.body.url}}
+@preCheckinToken = {{preCheckin.response.body.token}}
+
+
+### PUT Minio
+# @name putMinio
+PUT {{preCheckinUrl}}
+Content-Type: application/octet-stream
+
+< ./_testfile.txt
+
+
+### Post Checkin
+# @name postCheckin
+POST {{app_url}}/objects/postCheckin
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "token": "{{preCheckinToken}}"
+}
+
+
+### Print Object
+# @name printObject
+GET {{app_url}}/objects/{{oidNew}}
+Authorization: Bearer {{authToken}}
+
+@fileId = {{printObject.response.body.files[0].id}}
+
+
+### Pre Checkout
+# @name preCheckout
+GET {{app_url}}/objects/{{oidNew}}/preCheckout/{{fileId}}
+Authorization: Bearer {{authToken}}

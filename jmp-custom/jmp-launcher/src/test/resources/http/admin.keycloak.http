@@ -1,0 +1,23 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Sync Roles
+# @name syncRoles
+POST {{app_url}}/keycloak/syncRoles?pattern=*
+Authorization: Bearer {{authToken}}
+Accept-Language: ru
+
+
+### Sync Persons
+# @name syncPersons
+POST {{app_url}}/keycloak/syncPersons
+Authorization: Bearer {{authToken}}

@@ -1,0 +1,56 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Create Object
+# @name createObject
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.TstFull",
+  "policy": "ru.matrix.schema.examples.policy.All",
+  "attributeValues": {
+    "ru.matrix.schema.examples.attribute.TstStringMulti": {
+      "values": ["qqq", "www"]
+    }
+  }
+}
+
+@oidNew = {{createObject.response.body.oid}}
+
+
+### Print Object By JSL
+# @name printObjectByJSL
+GET {{app_url}}/objects/{{oidNew}}/ru.matrix.schema.examples.select.JSLTstFull
+Authorization: Bearer {{authToken}}
+
+
+### Print Object
+# @name printObject
+GET {{app_url}}/objects/{{oidNew}}
+Authorization: Bearer {{authToken}}
+
+
+### Query Objects
+# @name queryObjects
+POST {{app_url}}/objects/query?pageSize=200&limit=1000&captured=
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "types": [
+    "ru.matrix.schema.examples.type.TstFull"
+  ],
+  "select": "ru.matrix.schema.examples.select.JSLTstFull"
+}

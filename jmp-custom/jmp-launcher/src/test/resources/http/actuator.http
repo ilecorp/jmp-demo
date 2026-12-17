@@ -1,0 +1,26 @@
+### Actuator Health
+# @name actuatorHealth
+GET {{app_url}}/actuator/health
+
+
+### Actuator Info
+# @name actuatorInfo
+GET {{app_url}}/actuator/info
+
+
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Actuator Main
+# @name actuatorMain
+GET {{app_url}}/actuator
+Authorization: Bearer {{authToken}}

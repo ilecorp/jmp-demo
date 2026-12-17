@@ -1,0 +1,39 @@
+@app_url=https://***
+
+
+### Get Auth Token
+# @name getToken
+POST {{app_url}}/auth/realms/prodziiot/protocol/openid-connect/token
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=client_credentials&client_id=zif-om-object&client_secret=Znzbzi5zqNYu6W7
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Просмотр дочерних объектов модели
+# @name printModelChilds
+GET {{app_url}}/zif-om-object/models/fe4f5be0-0859-11ef-8a92-850d48aaa3bb/objects
+Authorization: Bearer {{authToken}}
+
+
+### Просмотр всех объектов модели
+# @name findModelObjects
+GET {{app_url}}/zif-om-object/objects?modelId=fe4f5be0-0859-11ef-8a92-850d48aaa3bb
+Authorization: Bearer {{authToken}}
+
+@objectId=816e9b72-89f9-473b-af2a-cedd22a4425e
+
+
+### Просмотр списка свойств конкретного объекта
+# @name printProperties
+GET {{app_url}}/zif-om-object/properties?objectId={{objectId}}&primitiveIds=212711b0-0910-11ef-a67e-65961f580c7e&primitiveIds=48dfd4d0-0910-11ef-a67e-65961f580c7e
+Authorization: Bearer {{authToken}}
+
+
+### Просмотр списка свойств
+# @name printProperties
+GET {{app_url}}/zif-om-properties-view/properties?propIdArray=43fa6c30-6778-4048-8ed5-5b41a8a48097&propIdArray=0983e492-8a67-4cab-871b-9da4b7d7e6dc
+Authorization: Bearer {{authToken}}

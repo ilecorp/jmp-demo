@@ -1,0 +1,62 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Inquiry All Persons
+# @name inquiryAllPersons
+GET {{app_url}}/objects/inquiry/ru.matrix.schema.examples.ui.inquiry.AllPersons?pageSize=500&limit=0&captured=
+Authorization: Bearer {{authToken}}
+
+@capturedParam = {{inquiryAllPersons.response.body.captured}}
+
+
+### Inquiry All Persons Next Page
+# @name inquiryAllPersonsNextPage
+# @prompt capturedParam
+GET {{app_url}}/objects/inquiry/ru.matrix.schema.examples.ui.inquiry.AllPersons?pageSize=500&limit=0&captured={{capturedParam}}
+Authorization: Bearer {{authToken}}
+
+
+### Inquiry By Parameters
+# @name inquiryByParams
+GET {{app_url}}/objects/inquiry/ru.matrix.schema.examples.ui.inquiry.PersonByLastName?pageSize=10&lastName=Гаврилов&firstName=Руслан&captured=
+Authorization: Bearer {{authToken}}
+
+
+### Create Object
+# @name createObject
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.ATPerson",
+  "policy": "ru.matrix.schema.examples.policy.APPerson",
+  "code": "ivanovna",
+  "fullCode": "ivanovna@mail.com",
+  "title": "Иванов Н.А.",
+  "fullTitle": "Ивано Никита Александрович",
+  "description": "rrr",
+  "attributeValues": {}
+}
+
+
+### Inquiry Search Vector
+# @name inquirySearchVector
+GET {{app_url}}/objects/inquiry/ru.matrix.schema.examples.ui.inquiry.AllSearchByVector?pageSize=10&searchText=ad69&captured=
+Authorization: Bearer {{authToken}}
+
+
+### MySearch
+# @name mySearch
+GET {{app_url}}/objects/inquiry/ru.matrix.schema.examples.ui.inquiry.MySearchQuery?pageSize=10&limit=0&searchText=александр or никита&captured=
+Authorization: Bearer {{authToken}}

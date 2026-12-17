@@ -1,0 +1,49 @@
+logging:
+  level:
+    org:
+      springframework:
+        jdbc:
+          core:
+            StatementCreatorUtils: ERROR
+        security: ERROR
+    ru:
+      ilecorp.jmp.core: DEBUG
+      ilecorp.jmp.core.admin.JModelConfig: ERROR
+
+spring:
+  config:
+    import: "optional:file:../../.env[.properties]"
+  output:
+    ansi:
+      enabled: always
+
+jmp:
+  ds:
+    url: ${JMP_DS_URL}
+    driver: ${JMP_DS_DRIVER}
+    schema: ${JMP_DS_SCHEMA}
+    db: ${JMP_DS_DB}
+    user: ${JMP_DS_USER}
+    password: ${JMP_DS_PASSWORD}
+  keycloak:
+    console-url: ${JMP_KEYCLOAK_CONSOLE_URL}
+    realm: ${JMP_KEYCLOAK_REALM}
+    server: ${JMP_KEYCLOAK_SERVER}
+    jwt-server: ${JMP_KEYCLOAK_JWT_SERVER}
+    migration-client-id: ${JMP_KEYCLOAK_MIGRATION_CLIENT_ID}
+    migration-client-secret: ${JMP_KEYCLOAK_MIGRATION_CLIENT_SECRET}
+    new-persons-group-name: ${JMP_KEYCLOAK_NEW_PERSONS_GROUP_NAME}
+    master-user: ${JMP_KEYCLOAK_MASTER_USER}
+    master-password: ${JMP_KEYCLOAK_MASTER_PASSWORD}
+    spa-client: ${JMP_KEYCLOAK_SPA_CLIENT}
+  s3:
+    url: ${JMP_S3_URL}
+    key: ${JMP_S3_KEY}
+    secret: ${JMP_S3_SECRET}
+    bucket: ${JMP_S3_BUCKET}
+    root-user: ${JMP_S3_ROOT_USER}
+    root-password: ${JMP_S3_ROOT_PASSWORD}
+    mode: ${JMP_S3_MODE}
+  common:
+    root-url: ${JMP_COMMON_ROOT_URL}
+    stoken-secret: ${JMP_COMMON_STOKEN_SECRET}

@@ -1,0 +1,43 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Create Object
+# @name createObject
+POST {{app_url}}/onegateway
+Authorization: Bearer {{authToken}}
+Content-Type: application/yaml
+Accept: application/yaml
+Accept-Language: ru
+
+- createObject:
+    type: ru.matrix.schema.examples.type.ATPerson1
+    policy: ru.matrix.schema.examples.policy.APPerson
+- createObject:
+    type: ru.matrix.schema.examples.type.ATPerson1
+    policy: ru.matrix.schema.examples.policy.APPerson
+- createConnection:
+    fromId: 5a08ce7d-8ede-4c6c-9b1f-4bf29bbd8655
+    toId: 48a615cf-8391-41dc-be97-1e328674d5a5
+
+
+### Create Connection
+# @name createConnection
+POST {{app_url}}/onegateway
+Authorization: Bearer {{authToken}}
+Content-Type: application/yaml
+Accept: application/yaml
+Accept-Language: ru
+
+- createConnection:
+    relationship: ru.matrix.schema.examples.relationship.ARMember
+    fromId: 5a08ce7d-8ede-4c6c-9b1f-4bf29bbd8655
+    toId: 48a615cf-8391-41dc-be97-1e328674d5a5

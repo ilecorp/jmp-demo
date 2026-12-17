@@ -1,0 +1,230 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Create Object 1
+# @name createObject1
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.Company",
+  "policy": "ru.matrix.schema.examples.policy.Company"
+}
+
+@oidNew1 = {{createObject1.response.body.oid}}
+
+
+### Print Object 1
+# @name printObject1
+GET {{app_url}}/objects/{{oidNew1}}
+Authorization: Bearer {{authToken}}
+
+
+### Create Object 2
+# @name createObject2
+POST {{app_url}}/objects
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "type": "ru.matrix.schema.examples.type.Person",
+  "policy": "ru.matrix.schema.examples.policy.Person",
+  "tags": [
+    "test2",
+    "test4",
+    "test5"
+  ]
+}
+
+@oidNew2 = {{createObject2.response.body.oid}}
+
+
+### Print Object 2
+# @name printObject2
+GET {{app_url}}/objects/{{oidNew2}}
+Authorization: Bearer {{authToken}}
+
+
+### Create Connection
+# @name createConnection
+POST {{app_url}}/connections
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "relationship": "ru.matrix.schema.examples.relationship.Member",
+  "fromId": "{{oidNew1}}",
+  "toId": "{{oidNew2}}",
+  "attributeValues": {}
+}
+
+@cidNew = {{createConnection.response.body.cid}}
+
+
+### Print Connection
+# @name printConnection
+GET {{app_url}}/connections/{{cidNew}}
+Authorization: Bearer {{authToken}}
+
+
+### Print Objects Tags
+# @name tags
+GET {{app_url}}/objects/{{oidNew1}}/tags
+Authorization: Bearer {{authToken}}
+
+
+### add Objects Tags
+# @name addTags
+POST {{app_url}}/objects/{{oidNew1}}/addTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test2",
+    "test4",
+    "test5"
+  ]
+}
+
+
+### add Objects Tags Oid
+# @prompt oid
+# @name addTagsByOID
+POST {{app_url}}/objects/{{oid}}/addTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test2",
+    "test4",
+    "test5"
+  ]
+}
+
+
+### set Objects Tags
+# @name setTags
+POST {{app_url}}/objects/{{oidNew1}}/setTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test6",
+    "test7",
+    "test8"
+  ]
+}
+
+
+### remove Objects Tags
+# @name removeTags
+POST {{app_url}}/objects/{{oidNew1}}/removeTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test4"
+  ]
+}
+
+
+### clear Objects Tags 1
+# @name clearTags
+POST {{app_url}}/objects/{{oidNew1}}/clearTags
+Authorization: Bearer {{authToken}}
+
+
+### clear Objects Tags 2
+# @name clearTags2
+POST {{app_url}}/objects/{{oidNew2}}/clearTags
+Authorization: Bearer {{authToken}}
+
+
+### Print Connections Tags
+# @name tags
+GET {{app_url}}/connections/{{cidNew}}/tags
+Authorization: Bearer {{authToken}}
+
+
+### add Connections Tags
+# @name addTags
+POST {{app_url}}/connections/{{cidNew}}/addTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test2",
+    "test4",
+    "test5"
+  ]
+}
+
+
+### set Connections Tags
+# @name setTags
+POST {{app_url}}/connections/{{cidNew}}/setTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test6",
+    "test7",
+    "test8"
+  ]
+}
+
+
+### remove Connections Tags
+# @name removeTags
+POST {{app_url}}/connections/{{cidNew}}/removeTags
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "tags": [
+    "test6",
+    "test7"
+  ]
+}
+
+
+### clear Connections Tags
+# @name clearTags
+POST {{app_url}}/connections/{{cidNew}}/clearTags
+Authorization: Bearer {{authToken}}
+
+
+### Delete Connection Force
+# @name deleteConnectionForce
+DELETE {{app_url}}/connections/{{cidNew}}/force
+Authorization: Bearer {{authToken}}
+
+
+### Delete Object Force 1
+# @name deleteObjectForce1
+DELETE {{app_url}}/objects/{{oidNew1}}/force
+Authorization: Bearer {{authToken}}
+
+
+### Delete Object Force 2
+# @name deleteObjectForce2
+DELETE {{app_url}}/objects/{{oidNew2}}/force
+Authorization: Bearer {{authToken}}

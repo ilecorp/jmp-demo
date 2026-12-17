@@ -1,0 +1,198 @@
+### Get Auth Token
+# @name getToken
+POST {{keycloak_url}}
+Content-Type: application/x-www-form-urlencoded
+
+grant_type=password&username={{username}}&password={{password}}&client_id={{client_id}}
+
+
+###
+@authToken = {{getToken.response.body.access_token}}
+
+
+### Object Navigator
+# @name objectNavigator
+GET {{app_url}}/ui/navigator?oid=607018bd-39d6-4c62-bdca-8b34b990a898&testParam=qqq
+Authorization: Bearer {{authToken}}
+
+
+### Navigator Top
+# @name navigatorTop
+GET {{app_url}}/ui/navigator/top?oid=19fcf9f6-475d-4a80-8686-c582aada8c7a
+Authorization: Bearer {{authToken}}
+Accept-Language: ru
+
+
+### Home Menu
+# @name homeMenu
+GET {{app_url}}/ui/home
+Authorization: Bearer {{authToken}}
+
+
+### Menu By Name
+# @name menuByName
+GET {{app_url}}/ui/menu/ru.matrix.schema.examples.ui.menu.ProjectManagementDesk/actions?oid=111
+Authorization: Bearer {{authToken}}
+
+
+### Expand By Name
+# @name expandByName
+GET {{app_url}}/objects/2b08001d-0ee0-4e52-b437-96f5e73c3ca2/tree/ru.matrix.schema.examples.tree.ProjectTree/expandWithRoot
+Authorization: Bearer {{authToken}}
+
+
+### Portal By Name
+# @name portalByName
+GET {{app_url}}/ui/portal/ru.matrix.schema.examples.ui.portal.MyPortalTst/views?oid=111
+Authorization: Bearer {{authToken}}
+
+
+### Form View
+# @name formView
+POST {{app_url}}/ui/form/ru.matrix.schema.examples.ui.form.PersonView/fields?oid=a3fc3053-3a53-4e69-9e1a-3fb548cfa175
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "requestParam": {},
+  "selectedRows": [],
+  "formFields": {},
+  "tableColumns": {}
+}
+
+
+### Table Columns
+# @name tableColumns
+POST {{app_url}}/ui/table/ru.matrix.schema.examples.ui.table.MySearchResults/columns
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+Accept-Language: ru
+
+{
+  "requestParam": {},
+  "selectedRows": [],
+  "formFields": {},
+  "tableColumns": {}
+}
+
+
+### Form Commit
+# @name formCommit
+POST {{app_url}}/ui/form/ru.matrix.schema.examples.ui.form.PersonView/commit?oid=a3fc3053-3a53-4e69-9e1a-3fb548cfa175
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "selectedRows": [],
+  "formFields": {
+    "login": {
+      "label": "Логин пользователя",
+      "value": {
+        "original": [
+          {
+            "value": "skvortsovae3",
+            "display": null,
+            "unit": null,
+            "oid": null,
+            "cid": null
+          }
+        ],
+        "input": [
+          {
+            "value": "skvortsovae555",
+            "display": null,
+            "unit": null,
+            "oid": null,
+            "cid": null
+          }
+        ]
+      },
+      "required": true,
+      "multiValue": false,
+      "editable": true,
+      "inputType": "TEXTBOX",
+      "href": null
+    },
+    "lastName": {
+      "label": "Фамилия",
+      "value": {
+        "original": [
+          {
+            "value": "Скворцов",
+            "display": null,
+            "unit": null,
+            "oid": null,
+            "cid": null
+          }
+        ],
+        "input": []
+      },
+      "required": true,
+      "multiValue": false,
+      "editable": true,
+      "inputType": "TEXTBOX",
+      "href": null
+    },
+    "firstName": {
+      "label": "ru.matrix.schema.attribute.JFirstName",
+      "value": {
+        "original": [
+          {
+            "value": "Александр",
+            "display": null,
+            "unit": null,
+            "oid": null,
+            "cid": null
+          }
+        ],
+        "input": []
+      },
+      "required": true,
+      "multiValue": false,
+      "editable": true,
+      "inputType": "TEXTBOX",
+      "href": null
+    },
+    "company": {
+      "label": "ru.matrix.schema.examples.type.Company",
+      "value": {
+        "original": [],
+        "input": []
+      },
+      "required": false,
+      "multiValue": false,
+      "editable": false,
+      "inputType": "TEXTBOX",
+      "href": null
+    }
+  }
+}
+
+
+### Table Values
+# @name tableValues
+POST {{app_url}}/ui/table/ru.matrix.schema.examples.ui.table.MySearchResults/rows?inquiry=ru.matrix.schema.examples.ui.inquiry.MySearchQuery&captured=&searchText=никита
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "requestParam": {},
+  "selectedRows": [],
+  "formFields": {},
+  "tableColumns": {}
+}
+
+
+### Table Values
+# @name tableValuesTags
+POST {{app_url}}/ui/table/ru.matrix.schema.ui.table.TagsResults/rows?inquiry=ru.matrix.schema.ui.inquiry.ObjectTagsQuery&oid=d6f2778e-2f4c-4724-b47f-6bc0b25647c3
+Authorization: Bearer {{authToken}}
+Content-Type: application/json
+
+{
+  "requestParam": {},
+  "selectedRows": [],
+  "formFields": {},
+  "tableColumns": {}
+}
